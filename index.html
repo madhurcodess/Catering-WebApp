@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desi Delights - Catering Services</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🍛 Desi Delights</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')" class="nav-link active">Home</a></li>
+                        <li><a href="#" onclick="showSection('menu')" class="nav-link">Menu</a></li>
+                        <li><a href="#" onclick="showSection('order')" class="nav-link">Order</a></li>
+                        <li><a href="#" onclick="showSection('reservation')" class="nav-link">Reservation</a></li>
+                        <li><a href="#" onclick="showSection('admin')" class="nav-link">Admin</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="cart-icon" onclick="showSection('cart')">
+                        🛒
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <button class="btn" onclick="showLoginModal()">Login</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Authentic Indian Catering Services</h1>
+                <p>Experience the rich flavors of traditional Indian cuisine. From rural kitchens to global tables, we bring you the finest catering services that celebrate our cultural heritage.</p>
+                <div class="hero-buttons">
+                    <button class="btn" onclick="showSection('menu')">Explore Menu</button>
+                    <button class="btn btn-secondary" onclick="showSection('reservation')">Make Reservation</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="section">
+            <h2>Our Traditional Menu</h2>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Order Section -->
+        <section id="order" class="section">
+            <h2>Place Your Order</h2>
+            <form id="orderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerName">Full Name</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email Address</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="deliveryAddress">Delivery Address</label>
+                    <textarea id="deliveryAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orderDate">Preferred Date</label>
+                        <input type="date" id="orderDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderTime">Preferred Time</label>
+                        <input type="time" id="orderTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="specialRequests">Special Requests</label>
+                    <textarea id="specialRequests" rows="3" placeholder="Any dietary restrictions, special instructions, etc."></textarea>
+                </div>
+                <button type="submit" class="btn">Place Order</button>
+            </form>
+        </section>
+
+        <!-- Reservation Section -->
+        <section id="reservation" class="section">
+            <h2>Make a Reservation</h2>
+            <form id="reservationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="resName">Full Name</label>
+                        <input type="text" id="resName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resPhone">Phone Number</label>
+                        <input type="tel" id="resPhone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="resEmail">Email Address</label>
+                    <input type="email" id="resEmail" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Event Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Event Time</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guestCount">Number of Guests</label>
+                        <select id="guestCount" required>
+                            <option value="">Select guest count</option>
+                            <option value="1-10">1-10 guests</option>
+                            <option value="11-25">11-25 guests</option>
+                            <option value="26-50">26-50 guests</option>
+                            <option value="51-100">51-100 guests</option>
+                            <option value="100+">100+ guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventType">Event Type</label>
+                        <select id="eventType" required>
+                            <option value="">Select event type</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="birthday">Birthday Party</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="festival">Festival Celebration</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Event Location</label>
+                    <textarea id="eventLocation" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="additionalInfo">Additional Information</label>
+                    <textarea id="additionalInfo" rows="3" placeholder="Menu preferences, setup requirements, etc."></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Reservation</button>
+            </form>
+        </section>
+
+        <!-- Cart Section -->
+        <section id="cart" class="section">
+            <h2>Your Cart</h2>
+            <div id="cartItems">
+                <div class="empty-state">
+                    <div class="icon">🛒</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some delicious items from our menu!</p>
+                    <button class="btn" onclick="showSection('menu')">Browse Menu</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin" class="section">
+            <h2>Admin Dashboard</h2>
+            <div class="admin-grid">
+                <div class="admin-card" onclick="showManageProducts()">
+                    <div class="icon">📦</div>
+                    <h3>Manage Products</h3>
+                    <p>Add, edit, or remove menu items</p>
+                </div>
+                <div class="admin-card" onclick="showViewOrders()">
+                    <div class="icon">📋</div>
+                    <h3>View Orders</h3>
+                    <p>Track and manage customer orders</p>
+                </div>
+                <div class="admin-card" onclick="showViewReservations()">
+                    <div class="icon">📅</div>
+                    <h3>View Reservations</h3>
+                    <p>Manage event reservations</p>
+                </div>
+                <div class="admin-card" onclick="showAnalytics()">
+                    <div class="icon">📊</div>
+                    <h3>Analytics</h3>
+                    <p>View sales and performance data</p>
+                </div>
+            </div>
+
+            <div id="adminContent" style="margin-top: 2rem;">
+                <!-- Admin content will be populated here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('productModal')">&times;</span>
+            <h2 id="productModalTitle">Add Product</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Price (₹)</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" required>
+                            <option value="appetizer">Appetizer</option>
+                            <option value="main">Main Course</option>
+                            <option value="dessert">Dessert</option>
+                            <option value="beverage">Beverage</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productEmoji">Emoji/Icon</label>
+                    <input type="text" id="productEmoji" placeholder="🍛" maxlength="2">
+                </div>
+                <button type="submit" class="btn">Save Product</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
